@@ -28,6 +28,9 @@ export async function scrape(browser, store, query, signal) {
         if (signal?.aborted) {
             throw new Error("Search cancelled.");
         }
+        if (store.disableJavaScript) {
+            await page.setJavaScriptEnabled(false);
+        }
         await page.goto(url, { waitUntil: "domcontentloaded", timeout: 20_000 });
 
         const searchResults = await page.$$eval(store.selectors.productUrl, (results) =>

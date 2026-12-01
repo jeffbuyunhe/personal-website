@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { scrape } from "../routers/games/trss/scrapers/base.js";
+import { popMusicStore } from "../routers/games/trss/stores/pop-music.js";
+import { sonicBoomStore } from "../routers/games/trss/stores/sonic-boom.js";
 
 const buildStore = (overrides = {}) => ({
     name: "Test Store",
@@ -15,6 +17,7 @@ const buildStore = (overrides = {}) => ({
 
 function makeBrowser({ links, product }) {
     const page = {
+        setJavaScriptEnabled: vi.fn().mockResolvedValue(undefined),
         goto: vi.fn().mockResolvedValue(undefined),
         $$eval: vi.fn().mockResolvedValue(links),
         $eval: vi.fn().mockImplementation((sel) => {
@@ -44,6 +47,19 @@ describe("scrapers/base", () => {
         expect(result.title).toBe("Abbey Road (Vinyl)");
         expect(result.recordUrl).toBe("https://example.test/a-vinyl");
         expect(page.close).toHaveBeenCalled();
+        expect(page.setJavaScriptEnabled).not.toHaveBeenCalled();
+    });
+
+    it.each([popMusicStore, sonicBoomStore])("disables scripts before navigating to $name", async (store) => {
+        const { browser, page } = makeBrowser({
+            links: [["A", "https://example.test/a"]],
+            product: { img: "", price: "", availability: "" },
+        });
+
+        await scrape(browser, store, "record");
+
+        expect(page.setJavaScriptEnabled).toHaveBeenCalledExactlyOnceWith(false);
+        expect(page.setJavaScriptEnabled.mock.invocationCallOrder[0]).toBeLessThan(page.goto.mock.invocationCallOrder[0]);
     });
 
     it("applies the store transform hook", async () => {
