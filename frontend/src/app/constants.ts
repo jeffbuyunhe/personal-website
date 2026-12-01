@@ -7,7 +7,7 @@ export const NAVIGATION_DATA: Navigation[] = [
 export const CENTER_TEXT: CenterText[] = [
     { text: 'FULLSTACK DEVELOPER', img: 'fullstack-developer' },
     { text: 'QA ENGINEER', img: 'qa-engineer' },
-    { text: 'UI/UX HOBBYIST', img: 'ui/ux-hobbyist' },
+    { text: 'AGENTIC AI ENGINEER', img: 'ai-engineer' },
 ];
 
 export const GITHUB_LINK: string = "https://github.com/jeffbuyunhe";
@@ -19,9 +19,10 @@ export const REPO_LINK: string = "https://github.com/jeffbuyunhe/personal-websit
 export const CONTACT_EMAIL: string = "jeffbuyunhe@hotmail.com";
 
 export const ABOUT_TEXT: string =
-    "I'm a fullstack and automation developer with on software quality. " +
-    "For me, theres something so enjoyable about bringing a robust test base to life with an automation framework. " +
-    "In my spare time, I like to practice the Olympic lifts, play Chess, and listen to records. ";
+    "I'm a full-stack and automation developer with a passion for software quality. " +
+    "There's nothing quite like bringing a test framework to life and watching it deliver value at scale. " +
+    "Lately, I've been focused on integrating autonomous AI agents into CI/CD workflows, and it's fascinating to see them work independently. " +
+    "Outside of tech, I enjoy building watches, Olympic lifting, chess, and collecting vinyl records.";
 
 export const SKILL_DATA: CardData[] = [
     { text: 'Node.js', img: '/skills/nodejs-icon.svg' },
@@ -32,12 +33,15 @@ export const SKILL_DATA: CardData[] = [
     { text: 'Express', img: '/skills/express-icon.svg' },
     { text: 'MySQL', img: '/skills/mysql-icon.svg' },
     { text: 'Java', img: '/skills/java-icon.svg' },
+    { text: 'Python', img: '/skills/python-icon.svg' },
     { text: 'Git', img: '/skills/git-icon.svg' },
     { text: 'Docker', img: '/skills/docker-icon.svg' },
+    { text: 'Azure', img: '/skills/azure-icon.svg' },
     { text: 'Jira', img: '/skills/jira-icon.svg' },
     { text: 'OpenAI', img: '/skills/openai-icon.svg' },
     { text: 'Photoshop', img: '/skills/photoshop-icon.svg' },
     { text: 'Figma', img: '/skills/figma-icon.svg' },
     { text: 'TestRail', img: '/skills/testrail-icon.svg' },
+    { text: 'Pytest', img: '/skills/pytest-icon.svg' },
     { text: 'Puppeteer', img: '/skills/puppeteer-icon.svg' },
 ];

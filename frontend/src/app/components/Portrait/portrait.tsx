@@ -14,11 +14,11 @@ export default function Portrait() {
                 alt="Picture of Jeff He"
                 priority />
         </div>
-        <div className="w-[260px] sm:w-[450px] m-6 text-center text-[1.35rem] tiny:text-[1.75rem]">
+        <div className="w-full sm:w-[450px] mx-auto md-lg:mx-6 my-6 px-3 sm:px-0 text-center text-xl tiny:text-[1.75rem]">
             <p className="text-orange-500 inline">Jeff He</p>
             <span className="text-gray-300 inline">
                 <Typewriter
-                    words={[', Developer Devotee', ', Horology Hobbyist', ', Tech Tinkerer', ', UX Uplifter', ', Vinyl Votary']}
+                    words={[', AI Advocate', ', Developer Devotee', ', Horology Hobbyist', ', Tech Tinkerer', ', Vinyl Votary', ', Weightlifting Wonder']}
                     loop={0}
                     typeSpeed={100}
                     deleteSpeed={100}

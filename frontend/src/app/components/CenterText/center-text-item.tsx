@@ -4,7 +4,7 @@ import "./center-text.css"
 const backgroundMap: Record<string, string> = {
     'fullstack-developer': "bg-[url('/text-dev.png')]",
     'qa-engineer': "bg-[url('/text-qa.png')]",
-    'ui/ux-hobbyist': "bg-[url('/text-ui.png')]",
+    'ai-engineer': "bg-[url('/text-ai.png')]",
 };
 
 export default function CenterTextItem({ text, img }: CenterText) {

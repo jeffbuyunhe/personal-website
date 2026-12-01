@@ -3,7 +3,7 @@ import { scrape } from "../routers/games/trss/scrapers/base.js";
 
 const buildStore = (overrides = {}) => ({
     name: "Test Store",
-    baseUrl: "https://example.com/search?q=",
+    baseUrl: "https://example.test/search?q=",
     selectors: {
         productUrl: ".a",
         productImg: ".b",
@@ -33,16 +33,16 @@ describe("scrapers/base", () => {
         const store = buildStore();
         const { browser, page } = makeBrowser({
             links: [
-                ["Abbey Road (Vinyl)", "https://example.com/a-vinyl"],
-                ["Abbey Road (CD)", "https://example.com/a-cd"],
+                ["Abbey Road (Vinyl)", "https://example.test/a-vinyl"],
+                ["Abbey Road (CD)", "https://example.test/a-cd"],
             ],
-            product: { img: "https://cdn/img.jpg", price: "$25", availability: "In stock" },
+            product: { img: "https://cdn.example.test/img.jpg", price: "$25", availability: "In stock" },
         });
 
         const result = await scrape(browser, store, "abbey road");
 
         expect(result.title).toBe("Abbey Road (Vinyl)");
-        expect(result.recordUrl).toBe("https://example.com/a-vinyl");
+        expect(result.recordUrl).toBe("https://example.test/a-vinyl");
         expect(page.close).toHaveBeenCalled();
     });
 
@@ -51,12 +51,12 @@ describe("scrapers/base", () => {
             transform: (r) => ({ ...r, img: r.img.replace("60x", "1660x") }),
         });
         const { browser } = makeBrowser({
-            links: [["A", "https://example.com/a"]],
-            product: { img: "https://cdn/60x/img.jpg", price: "$1", availability: "In stock" },
+            links: [["A", "https://example.test/a"]],
+            product: { img: "https://cdn.example.test/60x/img.jpg", price: "$1", availability: "In stock" },
         });
 
         const result = await scrape(browser, store, "a");
-        expect(result.img).toBe("https://cdn/1660x/img.jpg");
+        expect(result.img).toBe("https://cdn.example.test/1660x/img.jpg");
     });
 
     it("returns no-products error when the search yields nothing", async () => {
@@ -67,5 +67,21 @@ describe("scrapers/base", () => {
 
         expect(result.error).toMatch(/no products/i);
         expect(page.close).toHaveBeenCalled();
+    });
+
+    it("closes the page when a search is cancelled", async () => {
+        const { browser, page } = makeBrowser({ links: [], product: {} });
+        let rejectNavigation;
+        page.goto.mockImplementation(() => new Promise((_resolve, reject) => {
+            rejectNavigation = reject;
+        }));
+        page.close.mockImplementation(async () => rejectNavigation(new Error("Page closed")));
+        const controller = new AbortController();
+        const pending = scrape(browser, buildStore(), "record", controller.signal);
+        await vi.waitFor(() => expect(page.goto).toHaveBeenCalledOnce());
+
+        controller.abort();
+        await expect(pending).rejects.toThrow("Page closed");
+        expect(page.close).toHaveBeenCalledOnce();
     });
 });

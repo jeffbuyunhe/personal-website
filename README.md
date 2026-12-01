@@ -54,6 +54,7 @@ Visit http://localhost:3000 in any web browser.
 ### Run both from the repo root
 
 ```bash
-npm run install-all   # installs frontend + backend
-npm run dev           # runs both concurrently in development
+npm install concurrently # installs concurrently
+npm run install-all      # installs frontend + backend
+npm run dev              # runs both concurrently in development
 ```

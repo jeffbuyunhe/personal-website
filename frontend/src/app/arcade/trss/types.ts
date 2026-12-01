@@ -12,4 +12,5 @@ export interface Result {
 export interface CachedSearch {
     query: string;
     results: Result[];
+    startedAt: number;
 }

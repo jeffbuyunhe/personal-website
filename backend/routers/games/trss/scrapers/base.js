@@ -7,12 +7,27 @@ import { logger } from "../../../../lib/logger.js";
  * @param {import("puppeteer").Browser} browser
  * @param {object} store   Store config (see stores/*.js).
  * @param {string} query   User search string (already validated).
+ * @param {AbortSignal} [signal]
  */
-export async function scrape(browser, store, query) {
+export async function scrape(browser, store, query, signal) {
     const url = `${store.baseUrl}${encodeURIComponent(query)}`;
 
     const page = await browser.newPage();
+    let closePromise;
+    const closePage = () => {
+        if (!closePromise) {
+            closePromise = page.close().catch((err) => logger.warn({ err, store: store.name }, "could not close scrape page"));
+        }
+        return closePromise;
+    };
+    const closeOnAbort = () => {
+        void closePage();
+    };
+    signal?.addEventListener("abort", closeOnAbort, { once: true });
     try {
+        if (signal?.aborted) {
+            throw new Error("Search cancelled.");
+        }
         await page.goto(url, { waitUntil: "domcontentloaded", timeout: 20_000 });
 
         const searchResults = await page.$$eval(store.selectors.productUrl, (results) =>
@@ -43,9 +58,11 @@ export async function scrape(browser, store, query) {
 
         return store.transform ? store.transform(result) : result;
     } catch (err) {
+        if (signal?.aborted) throw err;
         logger.warn({ store: store.name, query, err }, "scrape failed");
         return { name: store.name, url, error: "Could not get product details" };
     } finally {
-        await page.close().catch(() => {});
+        signal?.removeEventListener("abort", closeOnAbort);
+        await closePage();
     }
 }
